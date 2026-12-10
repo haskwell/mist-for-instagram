@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Mist for Instagram",
+  "version": "0.2.0",
+  "description": "Customize Instagram Web — custom chat bubble colors, chat background images, uninterrupted voice playback, and resizable DM sidebar.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mist-for-instagram@local.dev",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "*://*.instagram.com/*"
+  ],
+  "action": {
+    "default_title": "Mist for Instagram",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "src/content/voice-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "js": [
+        "src/shared/defaults.js",
+        "src/content/chat-theme.js",
+        "src/content/voice-player.js",
+        "src/content/sidebar-resizer.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

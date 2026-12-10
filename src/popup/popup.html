@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mist for Instagram</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="../../icons/icon.svg" alt="" class="brand-icon" />
+          <div>
+            <h1>Mist for Instagram</h1>
+            <p class="subtitle">Instagram Direct Theme</p>
+          </div>
+        </div>
+        <label class="switch" title="Enable Mist for Instagram">
+          <input type="checkbox" id="masterEnabled" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <!-- Host permission banner (shown on Firefox/Zen MV3 until granted) -->
+      <section class="permission-banner" id="permissionBanner" hidden>
+        <p>Instagram site permission is needed so Mist for Instagram can style your chats.</p>
+        <button type="button" class="btn btn-primary" id="grantPermissionBtn">
+          Grant Instagram Access
+        </button>
+      </section>
+
+      <!-- Live Mini Preview -->
+      <section class="preview-card" id="previewCard">
+        <div class="preview-bg" id="previewBg"></div>
+        <div class="preview-dim" id="previewDim"></div>
+        <div class="preview-messages">
+          <div class="preview-bubble received" id="previewReceived">
+            Hey! Loving the new chat look ✨
+          </div>
+          <div class="preview-bubble sent" id="previewSent">
+            Custom bubbles + any wallpaper 🔥
+          </div>
+        </div>
+      </section>
+
+      <main class="controls" id="controlsContainer">
+        <!-- Chat Bubbles Section -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Chat Bubbles</h2>
+            <label class="switch switch-sm" title="Enable custom bubble colors">
+              <input type="checkbox" id="customBubbles" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="option-row">
+            <label for="presetSelect">Preset</label>
+            <select id="presetSelect" class="select-input"></select>
+          </div>
+
+          <div class="wallpaper-match-row" id="wallpaperMatchRow" hidden>
+            <button type="button" class="btn btn-secondary btn-sm" id="matchWallpaperBtn">
+              ✨ Match Wallpaper
+            </button>
+            <div class="extracted-swatches" id="extractedSwatches"></div>
+          </div>
+
+          <div class="color-grid">
+            <div class="color-group">
+              <span class="group-label">Sent (You)</span>
+              <div class="color-row">
+                <label class="color-field">
+                  <input type="color" id="sentBg" />
+                  <span>Bubble</span>
+                </label>
+                <label class="color-field">
+                  <input type="color" id="sentText" />
+                  <span>Text</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="color-group">
+              <span class="group-label">Received</span>
+              <div class="color-row">
+                <label class="color-field">
+                  <input type="color" id="receivedBg" />
+                  <span>Bubble</span>
+                </label>
+                <label class="color-field">
+                  <input type="color" id="receivedText" />
+                  <span>Text</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chat Background Section -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Chat Background</h2>
+            <button type="button" class="btn-link danger" id="clearBgBtn" hidden>
+              Remove
+            </button>
+          </div>
+
+          <div class="upload-row" id="dropZone">
+            <button type="button" class="btn btn-primary upload-btn" id="uploadBtn">
+              Upload Image
+            </button>
+            <input type="file" id="bgFileInput" accept="image/*" hidden />
+            <span class="file-name" id="bgFileName">No image selected</span>
+          </div>
+          <p class="hint" id="uploadHint">
+            Tip: You can also paste an image (Ctrl+V) or drag &amp; drop in the upload tab.
+          </p>
+
+          <div class="url-row">
+            <input
+              type="url"
+              id="bgUrlInput"
+              class="text-input"
+              placeholder="Or paste an image URL (https://...)"
+            />
+            <button type="button" class="btn btn-secondary" id="applyUrlBtn">
+              Apply
+            </button>
+          </div>
+
+          <div class="bg-options">
+            <div class="option-row">
+              <label for="bgFit">Fit</label>
+              <select id="bgFit" class="select-input">
+                <option value="cover">Cover (Fill)</option>
+                <option value="contain">Contain (Fit)</option>
+                <option value="repeat">Tile (Repeat)</option>
+              </select>
+            </div>
+
+            <div class="option-row">
+              <label for="bgDim">Dim <span id="bgDimVal">45%</span></label>
+              <input type="range" id="bgDim" min="0" max="90" step="1" />
+            </div>
+
+            <div class="option-row">
+              <label for="bgBlur">Blur <span id="bgBlurVal">0px</span></label>
+              <input type="range" id="bgBlur" min="0" max="20" step="1" />
+            </div>
+
+            <div class="option-row">
+              <label for="autoMatchColors">Auto-match colors</label>
+              <label class="switch switch-sm" title="Automatically match bubble colors when uploading a wallpaper">
+                <input type="checkbox" id="autoMatchColors" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Voice Messages Section -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Voice Messages</h2>
+            <label class="switch switch-sm" title="Keep voice messages playing on Reply / Send">
+              <input type="checkbox" id="voiceEnabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="option-row">
+            <label for="voiceMiniPlayer">Floating mini-player bar</label>
+            <label class="switch switch-sm">
+              <input type="checkbox" id="voiceMiniPlayer" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Layout Section -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Layout</h2>
+            <label class="switch switch-sm" title="Drag divider to resize DM list">
+              <input type="checkbox" id="resizableSidebar" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="hint">
+            Drag the middle divider between DMs and chat. Double-click to reset width.
+          </p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <button type="button" class="btn-link" id="resetBtn">Reset defaults</button>
+        <span class="status" id="statusText"></span>
+      </footer>
+    </div>
+
+    <script src="../shared/defaults.js"></script>
+    <script src="../shared/color-extract.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,312 @@
+/* Better Insta - Chat Theme Styles */
+
+html[data-bi-enabled="true"][data-bi-has-bg="true"] [data-bi-chat-bg="true"] {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  --card-background: transparent !important;
+  --messenger-card-background: transparent !important;
+  --mwp-message-row-background: transparent !important;
+  --chat-composer-background-color: transparent !important;
+}
+
+html[data-bi-enabled="true"][data-bi-has-bg="true"] [data-bi-chat-bg="true"]::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image: var(--bi-bg-image) !important;
+  background-position: center center !important;
+  background-size: var(--bi-bg-size, cover) !important;
+  background-repeat: var(--bi-bg-repeat, no-repeat) !important;
+  filter: blur(var(--bi-bg-blur, 0px)) !important;
+  transform: var(--bi-bg-transform, none) !important;
+  transition: filter 120ms ease, opacity 120ms ease;
+}
+
+html[data-bi-enabled="true"][data-bi-has-bg="true"] [data-bi-chat-bg="true"]::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-color: rgba(0, 0, 0, var(--bi-bg-dim, 0.45)) !important;
+  transition: background-color 120ms ease;
+}
+
+html[data-bi-enabled="true"][data-bi-has-bg="true"] [data-bi-chat-bg="true"] > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+html[data-bi-enabled="true"][data-bi-has-bg="true"] [data-bi-transparent="true"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Translucent Frosted Top Bar & Message Composer */
+html[data-bi-enabled="true"] {
+  --bi-glass-bg: rgba(255, 255, 255, 0.56);
+  --bi-glass-pill-bg: rgba(255, 255, 255, 0.66);
+  --bi-glass-border: rgba(0, 0, 0, 0.1);
+}
+
+html.__fb-dark-mode[data-bi-enabled="true"] {
+  --bi-glass-bg: rgba(14, 16, 22, 0.48);
+  --bi-glass-pill-bg: rgba(18, 20, 28, 0.58);
+  --bi-glass-border: rgba(255, 255, 255, 0.12);
+}
+
+html[data-bi-enabled="true"] [data-bi-glass="header"] {
+  background-color: var(--bi-glass-bg) !important;
+  background-image: none !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  border-bottom: 1px solid var(--bi-glass-border) !important;
+}
+
+html[data-bi-enabled="true"] [data-bi-glass="composer-bar"] {
+  background-color: var(--bi-glass-bg) !important;
+  background-image: none !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  border-top: 1px solid var(--bi-glass-border) !important;
+}
+
+html[data-bi-enabled="true"] [data-bi-glass="composer-pill"] {
+  background-color: var(--bi-glass-pill-bg) !important;
+  background-image: none !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-color: var(--bi-glass-border) !important;
+}
+
+/* Custom Chat Bubbles (Text + Voice + Reply Previews) */
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-chat-bg="true"] {
+  --ig-outgoing-message-bubble: var(--bi-sent-bg-rgb) !important;
+}
+
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="sent"] {
+  background-color: var(--bi-sent-bg) !important;
+  background-image: none !important;
+  color: var(--bi-sent-text) !important;
+  --ig-outgoing-message-bubble: var(--bi-sent-bg-rgb) !important;
+}
+
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="sent"] [dir="auto"],
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="sent"] > div,
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="sent"] span:not([role="timer"]),
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="sent"] a {
+  color: var(--bi-sent-text) !important;
+}
+
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="sent"] [role="timer"],
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="sent"] [role="timer"] * {
+  color: var(--bi-sent-bg) !important;
+}
+
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="received"] {
+  background-color: var(--bi-recv-bg) !important;
+  background-image: none !important;
+  color: var(--bi-recv-text) !important;
+}
+
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="received"] [dir="auto"],
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="received"] > div,
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="received"] span:not([role="timer"]),
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="received"] a {
+  color: var(--bi-recv-text) !important;
+}
+
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="received"] [role="timer"],
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-bubble="received"] [role="timer"] * {
+  color: #111111 !important;
+}
+
+/* Composer Send Arrow Button */
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-chat-bg="true"] [role="button"][aria-label="Send"] {
+  background-color: var(--bi-sent-bg) !important;
+  background-image: none !important;
+  color: var(--bi-sent-text) !important;
+  transition: background-color 120ms ease, color 120ms ease, filter 120ms ease;
+}
+
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-chat-bg="true"] [role="button"][aria-label="Send"]:hover {
+  filter: brightness(1.08);
+}
+
+html[data-bi-enabled="true"][data-bi-bubbles="true"] [data-bi-chat-bg="true"] [role="button"][aria-label="Send"] svg {
+  color: var(--bi-sent-text) !important;
+  fill: var(--bi-sent-text) !important;
+}
+
+/* Persistent Voice Message Mini-Player Bar */
+#better-insta-voice-bar {
+  position: fixed;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(18, 20, 26, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+  user-select: none;
+}
+
+#better-insta-voice-bar[hidden] {
+  display: none !important;
+}
+
+#better-insta-voice-bar .bi-vp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 100ms ease, background 120ms ease, color 120ms ease;
+}
+
+#better-insta-voice-bar .bi-vp-play {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bi-sent-bg, #7c3aed);
+  color: var(--bi-sent-text, #ffffff);
+}
+
+#better-insta-voice-bar .bi-vp-play:hover {
+  transform: scale(1.06);
+}
+
+#better-insta-voice-bar .bi-vp-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#better-insta-voice-bar .bi-vp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#better-insta-voice-bar .bi-vp-title {
+  font-weight: 600;
+  font-size: 12px;
+  color: #f9fafb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#better-insta-voice-bar .bi-vp-time {
+  font-size: 11px;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+#better-insta-voice-bar .bi-vp-scrubber {
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  accent-color: var(--bi-sent-bg, #7c3aed);
+  cursor: pointer;
+}
+
+#better-insta-voice-bar .bi-vp-rate {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+  border-radius: 999px;
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  min-width: 34px;
+  text-align: center;
+}
+
+#better-insta-voice-bar .bi-vp-rate:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+#better-insta-voice-bar .bi-vp-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  color: #9ca3af;
+}
+
+#better-insta-voice-bar .bi-vp-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Resizable Direct DM List Divider */
+html[data-bi-enabled="true"][data-bi-resizable="true"] [data-bi-dm-list="true"] {
+  width: var(--bi-sidebar-width) !important;
+  min-width: var(--bi-sidebar-width) !important;
+  max-width: var(--bi-sidebar-width) !important;
+  flex: 0 0 var(--bi-sidebar-width) !important;
+}
+
+html[data-bi-enabled="true"][data-bi-resizable="true"] [data-bi-dm-list="true"] > div:first-child {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+html.bi-resizing,
+html.bi-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+#better-insta-resize-handle {
+  position: fixed;
+  width: 9px;
+  z-index: 99990;
+  cursor: col-resize;
+  background: transparent;
+  touch-action: none;
+}
+
+#better-insta-resize-handle[hidden] {
+  display: none !important;
+}
+
+#better-insta-resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: transparent;
+  transition: background-color 120ms ease, width 120ms ease;
+}
+
+#better-insta-resize-handle:hover::after,
+#better-insta-resize-handle.dragging::after {
+  width: 3px;
+  background: var(--bi-sent-bg, #7c3aed);
+}
