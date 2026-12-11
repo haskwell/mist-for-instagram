@@ -2,6 +2,11 @@
 
 A cross-browser Manifest V3 extension for **Microsoft Edge, Chrome, Brave, Firefox, and Zen Browser** that upgrades Instagram Direct on the web — zero build step required.
 
+## Install
+
+- **Microsoft Edge**: [Install from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mist-for-instagram/fhbjhiiojiapajbjlepkdkkfbkocdhje)
+- **Firefox / Zen Browser**: Coming soon on Mozilla Add-ons (or install manually below)
+
 ## Features
 
 - **Custom Chat Bubble Colors & 10 Presets**: Theme sent & received text bubbles, voice messages, reply previews, and the composer Send button — or pick from 10 built-in color presets.

@@ -10,8 +10,13 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "mist-for-instagram@local.dev",
-      "strict_min_version": "128.0"
+      "id": "mist-for-instagram@haskwell.github.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
   "permissions": [
