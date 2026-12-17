@@ -1,4 +1,7 @@
 *.zip
 dist/
+store-assets/
+firefox/
+screens/
 .DS_Store
 node_modules/
