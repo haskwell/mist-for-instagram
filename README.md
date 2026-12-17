@@ -5,7 +5,7 @@ A cross-browser Manifest V3 extension for **Microsoft Edge, Chrome, Brave, Firef
 ## Install
 
 - **Microsoft Edge**: [Install from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mist-for-instagram/fhbjhiiojiapajbjlepkdkkfbkocdhje)
-- **Firefox / Zen Browser**: Coming soon on Mozilla Add-ons (or install manually below)
+- **Firefox / Zen Browser**: [Install from Mozilla Add-ons](https://addons.mozilla.org/en-US/firefox/addon/mist-for-instagram/)
 
 ## Features
 
